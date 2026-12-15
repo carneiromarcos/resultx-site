@@ -22,10 +22,9 @@ export default function Hero() {
           <p className="eyebrow">Implementação de inteligência artificial para empresas</p>
           <h1 id="hero-title">Implementamos IA na sua empresa. E deixamos sua equipe pronta para o próximo problema.</h1>
           <p className="hero-lead">
-            O pedido já está no sistema, mas alguém ainda digita tudo de novo na planilha. A IA pode
-            fazer esse trabalho e apontar as divergências; sua equipe decide o que corrigir e aprende a
-            conferir. Sua empresa escolhe como seguir: conduzir com a nossa orientação ou deixar a
-            implementação com a ResultX. Depois, continuamos juntos enquanto a IA evolui.
+            A IA assume o trabalho repetitivo e aponta o que não bate; sua equipe decide e aprende a
+            conferir. Você escolhe se conduz com a nossa orientação ou se deixa a implementação
+            conosco. E seguimos juntos enquanto a IA evolui.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary btn-lg btn-sheen" href={CTA_DIAGNOSIS.href} data-analytics-event="click_diagnostico" data-analytics-placement="hero">

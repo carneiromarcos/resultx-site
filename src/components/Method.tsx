@@ -15,30 +15,30 @@ interface Step {
 
 const STEPS: Step[] = [
   {
-    title: 'Análise gratuita do negócio',
-    text: 'Uma reunião de até 60 minutos com um especialista da ResultX. Você conta as principais dificuldades, o que já tentou e quem é afetado. Saímos com uma leitura preliminar da maturidade digital, as oportunidades de aplicação e o próximo passo recomendado. Não inclui especificação técnica nem desenvolvimento.',
+    title: 'Análise gratuita',
+    text: 'Até 60 minutos com um especialista. Você conta onde o trabalho trava e sai com as oportunidades de aplicação e o próximo passo recomendado.',
   },
   {
     title: 'Diagnóstico empresarial',
-    text: 'Etapa paga, contratada separadamente. Ouvimos quem decide e quem executa, analisamos processos e sistemas e comparamos alternativas. Você recebe prioridades, requisitos, tecnologias recomendadas, competências necessárias e um plano de implementação. O plano é seu: pode ser executado pela sua equipe, por outro fornecedor ou por nós.',
+    text: 'Etapa paga. Ouvimos quem decide e quem executa e entregamos prioridades, requisitos e um plano de implementação. O plano é seu: execute com sua equipe, com outro fornecedor ou conosco.',
   },
   {
-    title: 'Implementação, do jeito que sua empresa preferir',
-    text: 'Duas formas de seguir:',
+    title: 'Implementação do seu jeito',
+    text: 'Você escolhe quem conduz.',
     options: [
       {
         name: 'Assistida.',
-        text: 'Sua equipe conduz, com orientação, tecnologia e formação da ResultX. Testamos em tarefas reais, analisamos os erros com vocês e combinamos o que será testado até o próximo encontro. A empresa ganha competência própria.',
+        text: 'Sua equipe conduz, com nossa orientação, tecnologia e formação. A empresa ganha competência própria.',
       },
       {
         name: 'Especializada.',
-        text: 'A ResultX assume as entregas técnicas definidas na proposta: desenvolvimento, integração, agentes de IA e dados. Sua equipe participa dos testes e aprende a operar a solução.',
+        text: 'A ResultX assume as entregas técnicas; sua equipe testa e aprende a operar.',
       },
     ],
   },
   {
     title: 'Acompanhamento contínuo',
-    text: 'Com a contratação mensal, sua equipe segue evoluindo depois da primeira implementação: mentorias, acompanhamento individual, atualização sobre IA, catálogo de soluções e governança do que já está em uso.',
+    text: 'Na contratação mensal, a equipe segue evoluindo: mentorias, acompanhamento individual, atualização sobre IA e governança do que já está em uso.',
   },
 ]
 
@@ -77,9 +77,8 @@ export default function Method() {
           <div className="method-proof">
             <h3>Como sabemos que funcionou?</h3>
             <p>
-              Comparamos o resultado com a situação de antes. Depois, pedimos a outra pessoa da equipe
-              que repita a tarefa e mostre como trataria uma exceção. Assim descobrimos o que ainda
-              depende de quem criou a solução.
+              Comparamos com a situação de antes e pedimos a outra pessoa da equipe que repita a
+              tarefa. Assim vemos o que ainda depende de quem criou a solução.
             </p>
           </div>
           <a className="btn btn-primary btn-lg" href={CTA_DIAGNOSIS.href} data-analytics-event="click_diagnostico" data-analytics-placement="metodo">
