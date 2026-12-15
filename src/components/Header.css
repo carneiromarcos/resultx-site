@@ -14,3 +14,27 @@
    .menu-drawer-close; só a fonte e o cursor precisam vir do botão. */
 .header-float-icon,
 .menu-drawer-close { font: inherit; cursor: pointer; }
+
+/* Transparência no modelo do hub Emprega+ (15/12): sobre a abertura a barra
+   fica translúcida (40 %, desfoque de 24 px, borda clara de 15 %, sem sombra);
+   ao rolar fica um vidro mais leve que o do DS (60 %), com sombra, para o
+   conteúdo aparecer por trás. */
+.header-float {
+  --header-float-top-bg: rgb(22 27 38 / 0.4);
+  --header-float-scrolled-bg: rgb(22 27 38 / 0.6);
+  --header-float-top-border: rgb(255 255 255 / 0.15);
+}
+.header-float .header-float-bar {
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+.header-float[data-scrolled] .header-float-bar {
+  background: var(--header-float-scrolled-bg);
+}
+.header-float:not([data-scrolled]) .header-float-bar {
+  background: var(--header-float-top-bg);
+  border-color: var(--header-float-top-border);
+  box-shadow: none;
+}
