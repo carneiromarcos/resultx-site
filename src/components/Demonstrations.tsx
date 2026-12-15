@@ -2,17 +2,14 @@ import Icon from './Icon'
 import ScreenFrame, { type ScreenImage } from './ScreenFrame'
 import { revealIndex } from '../hooks/useReveal'
 
-/* Bloco 5 — Cases e demonstrações reais.
-   Electia e Xscore são produtos do ResultX Labs que também atendem a
-   consultoria ResultX (decisão do Marcos, 08/10). Nunca "clientes".
-   Cada descrição vem de fonte verificável:
-   - Electia: texto público de electia.empregamais.me (consultado em 07/10).
-   - Xscore: módulo de financeiro e cobrança (definição do Marcos, 08/10);
-     carteira e cobrança são telas reais do app. Sem site público
-     conhecido, então sem link.
+/* Bloco 7 (continuação) — Feito no ResultX Labs. Copy de 15/12.
+   Eletia e XScore são produtos do ResultX Labs, nunca "clientes".
+   O domínio público do Eletia continua electia.empregamais.me.
+   Textos e legendas: copy de 15/12. O XScore não tem site público, então
+   fica sem link.
    Telas, todas com dados de demonstração e sem a barra lateral:
-   - Electia: protótipos do DS (brands/electia/previews/prototypes, 05 e 06/10).
-   - Xscore: rotas /styleguide/finance do app (fixtures fictícias, next dev
+   - Eletia: protótipos do DS (brands/electia/previews/prototypes, 05 e 06/10).
+   - XScore: rotas /styleguide/finance do app (fixtures fictícias, next dev
      local sem .env, 08/10). Visão geral só com os indicadores, o gráfico e a lista (sem cabeçalho,
      título nem rodapé, que falavam de crédito); Carteira até a coluna
      "Maior atraso", com o rótulo interno da faixa da tabela coberto pela cor
@@ -24,14 +21,16 @@ interface Product {
   text: string
   href?: string
   hrefLabel?: string
+  caption: string
   screens?: [ScreenImage, ScreenImage?]
 }
 
 const PRODUCTS: Product[] = [
   {
-    name: 'Electia',
-    kind: 'RH e gestão de pessoas',
-    text: 'Plataforma de gestão de pessoas que reúne testes comportamentais, recrutamento e avaliação de desempenho.',
+    name: 'Eletia',
+    kind: 'Recrutamento',
+    text: 'Quantos candidatos aguardam resposta? Com candidaturas e etapas da seleção na mesma visão, o RH identifica pendências e alinha o próximo passo com o gestor da vaga.',
+    caption: 'Exemplo de acompanhamento de uma seleção na Eletia, com dados de demonstração.',
     href: 'https://electia.empregamais.me/',
     hrefLabel: 'electia.empregamais.me',
     screens: [
@@ -39,35 +38,36 @@ const PRODUCTS: Product[] = [
         src: '/images/produtos/electia-dashboard.webp',
         width: 1600,
         height: 933,
-        alt: 'Tela inicial do Electia: indicadores de colaboradores e testes concluídos, gráfico de testes por tipo e o assistente Nexus, com dados de demonstração.',
+        alt: 'Tela inicial do Eletia: indicadores de colaboradores e testes concluídos, gráfico de testes por tipo e o assistente Nexus, com dados de demonstração.',
         address: 'electia · Dashboard',
       },
       {
         src: '/images/produtos/electia-assessments.webp',
         width: 1600,
         height: 1040,
-        alt: 'Catálogo de testes do Electia: DISC, Tipologia Cognitiva, Eneagrama, Big Five, Temperamentos e Motivadores, cada um com botão Aplicar.',
+        alt: 'Catálogo de testes do Eletia: DISC, Tipologia Cognitiva, Eneagrama, Big Five, Temperamentos e Motivadores, cada um com botão Aplicar.',
         address: 'electia · Assessments',
       },
     ],
   },
   {
-    name: 'Xscore',
-    kind: 'Financeiro e cobrança',
-    text: 'Produto do ResultX Labs para gestão financeira e cobrança, com acompanhamento da carteira.',
+    name: 'XScore',
+    kind: 'Crédito e cobrança',
+    text: 'Quais clientes precisam de atenção hoje? Com a carteira e os títulos em aberto na mesma visão, o financeiro organiza as próximas cobranças e acompanha os retornos.',
+    caption: 'Exemplo de acompanhamento da carteira no XScore, com dados de demonstração.',
     screens: [
       {
         src: '/images/produtos/xscore-visao-geral.webp',
         width: 1600,
         height: 744,
-        alt: 'Visão geral do Xscore: carteira a receber, total vencido, pontualidade em valor, clientes acima do limite, gráfico da evolução da carteira e lista de quem acompanhar, com dados de demonstração.',
+        alt: 'Visão geral do XScore: carteira a receber, total vencido, pontualidade em valor, clientes acima do limite, gráfico da evolução da carteira e lista de quem acompanhar, com dados de demonstração.',
         address: 'xscore · Visão geral',
       },
       {
         src: '/images/produtos/xscore-carteira.webp',
         width: 1600,
         height: 845,
-        alt: 'Carteira de clientes do Xscore: filtros por situação, busca e tabela com limite, valor em uso, vencido e maior atraso de empresas fictícias.',
+        alt: 'Carteira de clientes do XScore: filtros por situação, busca e tabela com limite, valor em uso, vencido e maior atraso de empresas fictícias.',
         address: 'xscore · Carteira de clientes',
       },
     ],
@@ -90,12 +90,11 @@ export default function Demonstrations() {
     <section className="band-tint" id="demonstracoes" aria-labelledby="demonstracoes-title">
       <div className="wrap">
         <div className="section-head" data-reveal>
-          <p className="eyebrow">Cases e demonstrações reais</p>
-          <h2 id="demonstracoes-title">Tecnologia que desenvolvemos em produtos próprios.</h2>
+          <p className="eyebrow">ResultX Labs</p>
+          <h2 id="demonstracoes-title">Feito no ResultX Labs</h2>
           <p>
-            Electia e Xscore são produtos do ResultX Labs, não clientes, e também atendem a
-            consultoria ResultX. Eles mostram, em aplicações reais, o tipo de solução que
-            desenvolvemos.
+            O ResultX Labs é o núcleo de desenvolvimento da ResultX. Os produtos abaixo mostram, em
+            uso real, o tipo de solução que construímos e mantemos.
           </p>
         </div>
         <ul className="product-list">
@@ -112,7 +111,7 @@ export default function Demonstrations() {
                   <span className="product-tag">ResultX Labs · {product.kind}</span>
                   <h3 className="product-name">{product.name}</h3>
                   <p className="card-text">{product.text}</p>
-                  {front && <p className="product-note">Protótipo com dados de demonstração.</p>}
+                  <p className="product-note">{product.caption}</p>
                   <ProductLink product={product} />
                 </div>
                 {front && (
@@ -125,6 +124,10 @@ export default function Demonstrations() {
             )
           })}
         </ul>
+        <p className="product-footnote" data-reveal>
+          Os produtos do Labs podem ser contratados separadamente. Em projetos de implementação,
+          avaliamos também os sistemas que sua empresa já usa e ferramentas de outros fornecedores.
+        </p>
       </div>
     </section>
   )

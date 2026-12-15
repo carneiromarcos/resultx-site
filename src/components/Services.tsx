@@ -1,53 +1,48 @@
 import Ambience from './Ambience'
 import Icon, { type IconName } from './Icon'
+import { CTA_DIAGNOSIS } from '../content/site'
 import { revealIndex } from '../hooks/useReveal'
 
-/* Bloco 4 — Serviços e formas de entrega. Texto da proposta de 07/10. */
+/* Bloco 5 — Acompanhamento contínuo (oferta mensal). Copy de 15/12.
+   Toda a oferta pode ser comunicada; não citar cursos gravados nem
+   biblioteca de aulas (decisão do Marcos, 15/12). */
 
-const SERVICES: { icon: IconName; title: string; text: string }[] = [
-  {
-    icon: 'bot',
-    title: 'IA e automação na operação',
-    text: 'Automatize tarefas recorrentes, organize informações e apoie decisões com soluções conectadas aos processos da sua empresa.',
-  },
-  {
-    icon: 'graduation-cap',
-    title: 'Sua equipe preparada para usar IA',
-    text: 'Capacitação prática com atividades do seu negócio, para aplicar as ferramentas na rotina e desenvolver autonomia.',
-  },
-  {
-    icon: 'workflow',
-    title: 'Processos organizados para crescer',
-    text: 'Revise fluxos, responsabilidades e indicadores para reduzir retrabalho e melhorar a execução.',
-  },
-  {
-    icon: 'code',
-    title: 'Software para os desafios do seu negócio',
-    text: 'Desenvolva sistemas, integrações e aplicações sob medida, com prioridades claras e entregas acompanhadas.',
-  },
+const ITEMS: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'chart', title: 'Plataforma ResultX', text: 'O plano da empresa, a agenda, os materiais e o catálogo de soluções em um só lugar.' },
+  { icon: 'users', title: 'Mentorias em pequenos grupos', text: 'Sua equipe traz uma dificuldade, testa uma solução com orientação e volta com o resultado.' },
+  { icon: 'message-circle', title: 'Acompanhamento individual', text: 'Questões que envolvem dados internos são tratadas em reunião reservada.' },
+  { icon: 'graduation-cap', title: 'Formação e atualização contínua', text: 'O que mudou na IA e o que isso significa para cada área, aplicado às tarefas da equipe.' },
+  { icon: 'workflow', title: 'Catálogo de soluções', text: 'Produtos do ResultX Labs e de parceiros, organizados por problema e por área.' },
+  { icon: 'trending-up', title: 'Especialistas por área', text: 'Comercial, atendimento, financeiro, RH, gestão e documentos.' },
+  { icon: 'message-square', title: 'Comunidade de empresários e gestores', text: 'Troca entre quem enfrenta decisões parecidas, sem expor dados de nenhuma empresa.' },
+  { icon: 'file-check', title: 'Governança das soluções', text: 'Inventário, responsáveis, acessos, dados, custos e manutenção revisados com a TI.' },
 ]
 
 export default function Services() {
   return (
-    <section className="section has-ambience" id="servicos" aria-labelledby="servicos-title">
+    <section className="section has-ambience" id="acompanhamento" aria-labelledby="acompanhamento-title">
       <Ambience slot="servicos" />
       <div className="wrap">
         <div className="section-head" data-reveal>
-          <p className="eyebrow">Serviços</p>
-          <h2 id="servicos-title">Da melhoria dos processos à tecnologia funcionando na sua empresa.</h2>
+          <p className="eyebrow">Acompanhamento contínuo</p>
+          <h2 id="acompanhamento-title">A IA muda todo mês. Sua empresa não precisa correr atrás sozinha.</h2>
+          <p>A primeira implementação resolve um problema. O acompanhamento mensal prepara a empresa para os próximos.</p>
         </div>
-        <ol className="service-grid">
-          {SERVICES.map((service, index) => (
-            <li key={service.title} className="card card-lift service-card" data-reveal style={revealIndex(index)}>
-              <div className="service-top">
-                <span className="icon-chip icon-chip-lg" aria-hidden="true"><Icon name={service.icon} size="lg" /></span>
-                <span className="service-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              </div>
-              <h3 className="card-title">{service.title}</h3>
-              <p className="card-text">{service.text}</p>
+        <ul className="offer-grid">
+          {ITEMS.map((item, index) => (
+            <li key={item.title} className="card area-card" data-reveal style={revealIndex(index % 4)}>
+              <span className="icon-chip" aria-hidden="true"><Icon name={item.icon} /></span>
+              <h3 className="card-title">{item.title}</h3>
+              <p className="card-text">{item.text}</p>
             </li>
           ))}
-        </ol>
+        </ul>
+        <div className="section-cta" data-reveal>
+          <a className="btn btn-primary btn-lg" href={CTA_DIAGNOSIS.href} data-analytics-event="click_diagnostico" data-analytics-placement="acompanhamento">
+            {CTA_DIAGNOSIS.label}
+            <Icon name="arrow-right" size="sm" />
+          </a>
+        </div>
       </div>
     </section>
   )

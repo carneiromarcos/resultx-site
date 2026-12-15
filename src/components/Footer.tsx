@@ -5,10 +5,10 @@ import { CONTACT, CTA_DIAGNOSIS, NAV_LINKS, PRIVACY_HREF } from '../content/site
 /* Rodapé no padrão do hub Emprega+ (DS, 07/10): marca + resumo, colunas com
    rótulo em mono, base com direitos. Só links que levam a algum lugar. */
 
-/* Só produtos do ResultX Labs com site público. Xscore ainda não tem,
+/* Só produtos do ResultX Labs com site público. XScore ainda não tem,
    então aparece só em Demonstrações. */
 const PRODUCTS = [
-  { label: 'Electia', href: 'https://electia.empregamais.me/' },
+  { label: 'Eletia', href: 'https://electia.empregamais.me/' },
 ]
 
 export default function Footer() {
@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <a href="#inicio" aria-label="ResultX, voltar ao início"><Logo /></a>
-          <p className="footer-about">Implementação de IA e melhoria de processos.</p>
+          <p className="footer-about">Implementação de inteligência artificial para empresas.</p>
         </div>
 
         <nav className="footer-col" aria-labelledby="ft-navegue">
@@ -26,7 +26,7 @@ export default function Footer() {
             {NAV_LINKS.map((link) => (
               <li key={link.href}><a href={link.href}>{link.label}</a></li>
             ))}
-            <li><a href={CTA_DIAGNOSIS.href} data-analytics-event="click_diagnostico" data-analytics-placement="footer">Diagnóstico gratuito</a></li>
+            <li><a href={CTA_DIAGNOSIS.href} data-analytics-event="click_diagnostico" data-analytics-placement="footer">Análise gratuita</a></li>
           </ul>
         </nav>
 
