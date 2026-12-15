@@ -20,7 +20,7 @@ const STEPS: Step[] = [
   },
   {
     title: 'Diagnóstico empresarial',
-    text: 'Etapa paga. Ouvimos quem decide e quem executa e entregamos prioridades, requisitos e um plano de implementação. O plano é seu: execute com sua equipe, com outro fornecedor ou conosco.',
+    text: 'Ouvimos quem decide e quem executa e entregamos prioridades, requisitos e um plano de implementação. O plano é seu: execute com sua equipe, com outro fornecedor ou conosco.',
   },
   {
     title: 'Implementação do seu jeito',
@@ -38,7 +38,7 @@ const STEPS: Step[] = [
   },
   {
     title: 'Acompanhamento contínuo',
-    text: 'Na contratação mensal, a equipe segue evoluindo: mentorias, acompanhamento individual, atualização sobre IA e governança do que já está em uso.',
+    text: 'A equipe segue evoluindo mês a mês: mentorias, acompanhamento individual, atualização sobre IA e governança do que já está em uso. Em soluções personalizadas, as mentorias continuam depois da entrega.',
   },
 ]
 
