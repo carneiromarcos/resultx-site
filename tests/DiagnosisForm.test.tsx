@@ -27,7 +27,7 @@ afterEach(async () => {
 })
 
 async function fill() {
-  const values = { nome: 'Pessoa Teste', empresa: 'Empresa Teste', email: 'teste@example.com', whatsapp: '(11) 99999-0000', desafio: 'Desafio pessoal que não pode ir para o Google' }
+  const values = { nome: 'Pessoa Teste', empresa: 'Empresa Teste', cargo: 'Gerente Teste', email: 'teste@example.com', whatsapp: '(11) 99999-0000', desafio: 'Desafio pessoal que não pode ir para o Google' }
   for (const [name, value] of Object.entries(values)) {
     const field = host.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)!
     const prototype = name === 'desafio' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype
@@ -60,7 +60,7 @@ describe('diagnosis event integration', () => {
     await submit()
     expect(fetchMock).toHaveBeenCalledOnce()
     expect(leads()).toHaveLength(0)
-    expect(host.textContent).toContain('Não foi possível enviar agora')
+    expect(host.textContent).toContain('Não conseguimos enviar sua solicitação')
     expect(tracker.mock.calls.filter(([event]) => event === 'form_start')).toHaveLength(1)
   })
 
@@ -77,7 +77,7 @@ describe('diagnosis event integration', () => {
     expect(leads()).toHaveLength(0)
     await act(async () => { resolve({ ok: true, json: () => Promise.resolve({ success: true }) }) })
     expect(leads()).toHaveLength(1)
-    expect(host.textContent).toContain('Pedido recebido.')
+    expect(host.textContent).toContain('Solicitação recebida.')
     await act(async () => { host.querySelector<HTMLButtonElement>('button')!.click() })
     await fill()
     fetchMock.mockResolvedValue({ ok: true, json: () => Promise.resolve({ success: true }) })
@@ -85,8 +85,8 @@ describe('diagnosis event integration', () => {
     expect(leads()).toHaveLength(2)
     expect(tracker.mock.calls.filter(([event]) => event === 'form_start')).toHaveLength(2)
     expect(tracker.mock.calls.every((call) => call.length === 1)).toBe(true)
-    expect(JSON.stringify(tracker.mock.calls)).not.toMatch(/Pessoa|Empresa|teste@|99999|Desafio/)
+    expect(JSON.stringify(tracker.mock.calls)).not.toMatch(/Pessoa|Empresa|Gerente|teste@|99999|Desafio/)
     const payload = JSON.parse(fetchMock.mock.calls[0][1].body)
-    expect(payload).toMatchObject({ nome: 'Pessoa Teste', email: 'teste@example.com', telefone: '5511999990000', consentimento: true })
+    expect(payload).toMatchObject({ nome: 'Pessoa Teste', cargo: 'Gerente Teste', email: 'teste@example.com', telefone: '5511999990000', consentimento: true })
   })
 })

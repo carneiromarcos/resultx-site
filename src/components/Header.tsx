@@ -107,7 +107,7 @@ export default function Header() {
           </nav>
           <div className="header-float-actions">
             <a className="btn btn-primary btn-sm" href={CTA_DIAGNOSIS.href} data-analytics-event="click_diagnostico" data-analytics-placement="header">
-              Solicitar diagnóstico
+              {CTA_DIAGNOSIS.label}
             </a>
             <button
               ref={toggleRef}

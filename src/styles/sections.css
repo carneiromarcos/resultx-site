@@ -398,6 +398,53 @@
 }
 .footer-bottom a { display: inline-flex; align-items: center; min-block-size: 44px; }
 
+/* ── Copy de 15/12: tese, oferta mensal, cadeiras e notas do método ─────── */
+.thesis { display: grid; gap: var(--space-4); max-inline-size: 860px; }
+.thesis h2 { font-size: var(--page-h2); font-weight: var(--font-bold); letter-spacing: var(--tracking-tight); text-wrap: balance; }
+.thesis-text { color: var(--text-secondary); font-size: var(--text-xl); line-height: var(--leading-relaxed); }
+
+.offer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.offer-grid .card-title { font-size: var(--text-lg); }
+.method-notes .btn,
+.section-cta .btn { text-decoration: none; }
+.section-cta { display: flex; justify-content: center; margin-block-start: var(--space-10); }
+
+.method-text { color: var(--text-secondary); }
+.method-options { display: grid; gap: var(--space-3); color: var(--text-secondary); }
+.method-options li {
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-1);
+}
+.method-options strong { color: var(--text-primary); }
+.method-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--space-6) var(--space-8);
+  align-items: center;
+  margin-block-start: var(--space-12);
+  padding-block-start: var(--space-8);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+.method-notes strong { color: var(--text-primary); }
+.method-proof { display: grid; gap: var(--space-2); }
+.method-proof h3 { color: var(--text-primary); font-size: var(--text-lg); }
+
+.role-item { display: grid; gap: var(--space-1); align-items: start; font-family: inherit; font-size: var(--text-base); font-weight: var(--font-regular); color: var(--text-secondary); }
+.role-item strong { color: var(--text-primary); font-family: var(--font-heading); font-size: var(--text-lg); font-weight: var(--font-semibold); }
+
+.about-text { color: var(--text-secondary); font-size: var(--text-lg); }
+.about-label {
+  margin-block-end: var(--space-3);
+  color: var(--text-primary);
+  font: var(--font-semibold) var(--text-xs) / 1.5 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.product-footnote { margin-block-start: var(--space-8); max-inline-size: 760px; color: var(--text-secondary); }
+
 /* ── Responsivo ──────────────────────────────────────────────────────────── */
 @media (max-width: 1023.98px) {
   .hero-grid,
@@ -408,6 +455,9 @@
   .pain-list { grid-row: auto; }
   .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .method-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-4); }
+  .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .method-notes { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .method-notes .btn { justify-self: start; }
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
 }
@@ -417,6 +467,7 @@
   .hero-actions .btn { inline-size: 100%; justify-content: center; text-align: center; }
   .area-grid,
   .service-grid,
+  .offer-grid,
   .method-list,
   .form-row { grid-template-columns: minmax(0, 1fr); }
   .service-card { padding: var(--space-6); }

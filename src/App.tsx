@@ -1,10 +1,12 @@
 import Header from './components/Header'
 import Hero from './components/Hero'
+import Thesis from './components/Thesis'
 import Problems from './components/Problems'
-import Applications from './components/Applications'
-import Services from './components/Services'
-import Demonstrations from './components/Demonstrations'
 import Method from './components/Method'
+import Services from './components/Services'
+import Roles from './components/Roles'
+import Applications from './components/Applications'
+import Demonstrations from './components/Demonstrations'
 import About from './components/About'
 import Faq from './components/Faq'
 import Diagnosis from './components/Diagnosis'
@@ -13,9 +15,10 @@ import './styles/sections.css'
 import './styles/motion.css'
 import { useReveal } from './hooks/useReveal'
 
-/* Estrutura da proposta de 07/10, em 9 blocos:
-   1 Promessa · 2 Problemas · 3 Aplicações · 4 Serviços · 5 Demonstrações ·
-   6 Método · 7 ResultX · 8 Perguntas · 9 Diagnóstico + formulário */
+/* Copy aprovada em 15/12 (Notion "Nova página inicial"), em 10 blocos:
+   1 Abertura · 2 Tese · 3 Problemas · 4 Como funciona · 5 Acompanhamento ·
+   6 Cadeiras · 7 Exemplos + ResultX Labs · 8 Quem somos · 9 Perguntas ·
+   10 Contato + formulário */
 export default function App() {
   useReveal()
   return (
@@ -23,11 +26,13 @@ export default function App() {
       <Header />
       <main id="conteudo">
         <Hero />
+        <Thesis />
         <Problems />
-        <Applications />
-        <Services />
-        <Demonstrations />
         <Method />
+        <Services />
+        <Roles />
+        <Applications />
+        <Demonstrations />
         <About />
         <Faq />
         <Diagnosis />

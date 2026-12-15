@@ -3,9 +3,9 @@ import DiagnosisForm from './DiagnosisForm'
 import Icon from './Icon'
 import { CONTACT } from '../content/site'
 
-/* Bloco 9 — Diagnóstico e formulário de contato. Texto da proposta de 07/10.
-   Sem prazo de resposta: a proposta condiciona a promessa de 24 h a
-   capacidade operacional confirmada. */
+/* Bloco 10 — Contato e formulário da análise gratuita. Copy de 15/12.
+   A âncora continua #diagnostico (links e eventos já publicados). Sem prazo
+   de resposta: nenhuma promessa de tempo foi aprovada. */
 
 export default function Diagnosis() {
   return (
@@ -13,13 +13,12 @@ export default function Diagnosis() {
       <Ambience slot="diagnostico" />
       <div className="wrap diagnosis-grid">
         <div className="diagnosis-copy" data-reveal>
-          <p className="eyebrow">Diagnóstico gratuito</p>
-          <h2 id="diagnostico-title">Descubra por onde começar com IA na sua empresa.</h2>
+          <p className="eyebrow">Análise gratuita</p>
+          <h2 id="diagnostico-title">Qual tarefa você quer resolver primeiro?</h2>
           <p>
-            No diagnóstico inicial, vamos entender seus principais gargalos, os sistemas utilizados e
-            as tarefas que mais consomem tempo da equipe.
+            Conte um exemplo recente: um relatório que leva horas, uma venda parada à espera de
+            aprovação ou um sistema que ninguém conseguiu colocar em uso.
           </p>
-          <p>Você recebe uma indicação das oportunidades prioritárias e do próximo passo recomendado.</p>
           <ul className="diagnosis-contacts" aria-label="Outros canais">
             <li>
               <a href={CONTACT.whatsappHref} data-analytics-event="click_whatsapp" data-analytics-placement="diagnostico" target="_blank" rel="noopener">
